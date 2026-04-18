@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player@2/dist/mux-player.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -64,7 +63,7 @@
         .video-grid-section { padding: 8rem 2rem; background: linear-gradient(180deg, #000 0%, #0a0a0a 50%, #000 100%); }
         .section-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; letter-spacing: -0.02em; text-align: center; margin-bottom: 1rem; }
         .section-desc { text-align: center; color: var(--muted); max-width: 500px; margin: 0 auto 4rem; }
-        .video-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .video-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
         .video-card { position: relative; border-radius: 1rem; overflow: hidden; aspect-ratio: 16/10; opacity: 0; transform: translateY(40px); cursor: pointer; }
         .video-card video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
         .video-card:hover video { transform: scale(1.05); }
@@ -86,7 +85,21 @@
         .stat-value { font-family: var(--font-display); font-size: 3rem; font-weight: 300; color: var(--accent); }
         .stat-label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
         
-        /* CTA Section */
+        /* Manifesto */
+        .manifesto { padding: 10rem 2rem; background: linear-gradient(180deg, var(--bg) 0%, #0a0a0a 100%); text-align: center; }
+        .manifesto-content { max-width: 800px; margin: 0 auto; }
+        .manifesto-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 2rem; }
+        .manifesto-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 2rem; }
+        .manifesto-text { font-size: 1.3rem; color: var(--muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        /* Team */
+        .team { padding: 10rem 2rem; background: var(--bg); }
+        .team-grid { max-width: 1200px; margin: 4rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .team-card { background: var(--card-bg); border-radius: 1.5rem; padding: 2.5rem; text-align: center; opacity: 0; transform: translateY(30px); }
+        .team-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 600; color: black; }
+        .team-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+        .team-role { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+        .team-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
         .cta-section { padding: 10rem 2rem; text-align: center; }
         .cta-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
         .cta-desc { color: var(--muted); font-size: 1.2rem; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
@@ -119,16 +132,9 @@
     </header>
     
     <section class="hero">
-        <mux-player
-            stream-type="on-demand"
-            playback-id="BLC6VVUBEBHvYTC7x02S5iULppqcdMmsUmGHVXq02y8W8"
-            metadata-video-title="PropAgent Demo"
-            metadata-viewer-user-id="public"
-            primary-color="#f5f5f0"
-            accent-color="#f5f5f0"
-            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.7"
-            autoplay muted loop playsinline
-        ></mux-player>
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://stream.mux.com/BLC6VVUBEBHvYTC7x02S5iULppqcdMmsUmGHVXq02y8W8.m3u8" type="application/x-mpegURL">
+        </video>
         <div class="hero-gradient"></div>
         <div class="hero-content">
             <p class="hero-subtitle">South Africa's #1 Property Platform</p>
@@ -186,7 +192,7 @@
                 <video autoplay muted loop playsinline>
                     <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-office-building-exterior-at-sunset-4416-large.mp4" type="video/mp4">
                 </video>
-                <div class="video-overlay"><span class="video-label">Dashboard</span></div>
+                <div class="video-overlay"><span class="video-label">Dashboard Overview</span></div>
             </div>
             <div class="video-card">
                 <video autoplay muted loop playsinline>
@@ -217,6 +223,18 @@
                     <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-man-writing-on-a-notebook-4414-large.mp4" type="video/mp4">
                 </video>
                 <div class="video-overlay"><span class="video-label">Documents</span></div>
+            </div>
+            <div class="video-card">
+                <video autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-welder-working-in-construction-factory-4421-large.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"><span class="video-label">Maintenance</span></div>
+            </div>
+            <div class="video-card">
+                <video autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-businessman-working-on-his-laptop-4422-large.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"><span class="video-label">Leads</span></div>
             </div>
         </div>
     </section>
@@ -259,6 +277,42 @@
         <h2 class="cta-title">Build what endures, with long-term partners.</h2>
         <p class="cta-desc">We partner early and stay close, supporting property professionals with technology and hands-on support from day one.</p>
         <a href="/register" class="btn-primary">Get Started</a>
+    </section>
+    
+    <!-- Manifesto Section -->
+    <section class="manifesto" id="manifesto">
+        <div class="manifesto-content">
+            <p class="manifesto-label">OUR MANIFESTO</p>
+            <h2 class="manifesto-title">We believe property management<br>should build wealth, not walls.</h2>
+            <p class="manifesto-text">The industry is broken. We fix it. No hidden fees. No paperwork nightmares. Just technology that works for you.</p>
+            <a href="/about" class="btn-secondary">Learn more</a>
+        </div>
+    </section>
+    
+    <!-- Team/Founders Section -->
+    <section class="team">
+        <h2 class="section-title">Built by property experts</h2>
+        <p class="section-desc">Founded by people who've been in your shoes</p>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #f5f5f0 0%, #888 100%)">S</div>
+                <h3 class="team-name">Sarah van der Merwe</h3>
+                <p class="team-role">CEO & Co-Founder</p>
+                <p class="team-bio">15 years in SA property. Former Director at Coastal Properties.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #f5f5f0 0%, #666 100%)">J</div>
+                <h3 class="team-name">James Mitchell</h3>
+                <p class="team-role">CTO & Co-Founder</p>
+                <p class="team-bio">Former engineering lead at a major proptech startup.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #f5f5f0 0%, #444 100%)">M</div>
+                <h3 class="team-name">Michael Roberts</h3>
+                <p class="team-role">COO</p>
+                <p class="team-bio">Operations expert. Scaled 5000+ units across SA.</p>
+            </div>
+        </div>
     </section>
     
     <footer class="footer">
@@ -318,6 +372,14 @@
         // Stats - counter animation
         gsap.utils.toArray('.stat-item').forEach((stat, i) => { 
             gsap.to(stat, { opacity: 1, y: 0, duration: 0.7, delay: i * 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 75%' } }); 
+        });
+        
+        // Manifesto
+        gsap.fromTo('.manifesto-content', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.manifesto', start: 'top 70%' } });
+        
+        // Team cards
+        gsap.utils.toArray('.team-card').forEach((card, i) => { 
+            gsap.to(card, { opacity: 1, y: 0, duration: 0.8, delay: i * 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.team', start: 'top 70%' } }); 
         });
         
         // Header hide on scroll
